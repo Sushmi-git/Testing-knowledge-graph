@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative AI session knowledge graph</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#1f2544;--line:#b6bacd;--accent:#1a14d6;--on:#fff;--a:#e6e8ff;--b:#dff3ea;--c:#fff0d6;--d:#fbe3ee}
+@media(prefers-color-scheme:dark){:root{--bg:#14162a;--ink:#e8e9f5;--line:#50557a;--accent:#8f8cff;--on:#10122a;--a:#2a2d5c;--b:#1d423a;--c:#4a3a1c;--d:#4a2538}}
+body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:15px/1.5 "Source Sans 3",system-ui,sans-serif}
+h1{font-size:18px;margin:0}p{margin:4px 0}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:900px}
+line{stroke:var(--line);stroke-width:1.5}
+line.hot{stroke:var(--accent);stroke-width:3}
+.node{cursor:pointer}
+.node rect{stroke:var(--line)}
+.node text{fill:var(--ink);text-anchor:middle;font-size:14px;font-weight:600}
+.head{fill:var(--ink);text-anchor:middle;font-size:15px;font-weight:700}
+.on rect,.node:focus-visible rect{stroke:var(--accent);stroke-width:4}
+.dim{opacity:.25}
+#info{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--accent);padding:6px 0;min-height:90px}
+ul{margin:4px 0;padding-left:20px}
+</style>
+</head>
+<body>
+<h1>Generative AI, LLMs and multimodal systems</h1>
+<p>Session of 30/08/2026. Click a box for its meaning, connections and time in the recording.</p>
+<div class="scroll"><svg id="g" viewBox="0 0 1000 590" role="group" aria-label="Knowledge graph"></svg></div>
+<div id="info" aria-live="polite"></div>
+<script>
+const heads=["How AI evolved","System design","Agents","How LLMs work"];
+// id: [name, column, row, time, meaning]
+const N={
+rules:["Rules (heuristics)",0,0,"00:11:34","Explicit if-else logic written by people."],
+rpa:["RPA",0,1,"00:15:34","Tools that carry out rule-based actions."],
+ml:["Machine learning",0,2,"00:18:40","Learns patterns from data instead of hand-written rules."],
+data:["Unstructured data",0,3,"00:30:38","Text, images, audio and video."],
+dl:["Deep learning",0,4,"00:38:38","Neural networks, described as discriminative or generative."],
+gen:["Generative AI",0,5,"00:38:38","AI that creates text, images, video or voice."],
+mono:["Monolith",1,0,"00:41:48","One back end holds all the logic."],
+micro:["Microservices",1,1,"00:53:06","The back end is split into independent services."],
+arch:["Agentic architecture",1,2,"00:58:01","Agents work in the back end, often alongside microservices."],
+api:["APIs",1,3,"00:43:48","How software components communicate."],
+agent:["AI agent",2,1,"01:20:33","Combines reasoning, memory and tools to act."],
+mem:["Memory",2,0,"01:22:33","Keeps track of what has already happened."],
+tool:["Tools",2,2,"01:43:11","Let the agent act, such as sending email or updating a CRM."],
+proto:["MCP and A2A",2,3,"01:26:38","MCP connects agents to tools. A2A connects agents to agents."],
+rag:["RAG",2,4,"01:46:19","Retrieves information from documents to support answers."],
+llm:["LLM",3,0,"02:08:29","A generative model for language. It supplies the reasoning."],
+corpus:["Corpus",3,1,"02:12:53","The large body of text used for training."],
+token:["Tokens",3,2,"02:19:51","Pieces of text turned into numbers."],
+pairs:["Context and pairs",3,3,"02:27:00","Preceding tokens are used to predict the next one."],
+embed:["Embeddings",3,4,"02:37:00","Numbers that capture how tokens relate in meaning."],
+attn:["Attention",3,5,"02:43:51","Weighs which parts of the input matter most."]};
+const E=[["rules","rpa","is executed by"],["rules","ml","struggles with complexity, leading to"],["ml","dl","includes"],["data","dl","is handled by"],["dl","gen","includes"],
+["mono","micro","evolved into"],["micro","arch","works alongside"],["micro","api","communicates through"],["arch","agent","is built from"],
+["gen","llm","includes"],["llm","agent","provides reasoning to"],["agent","mem","has"],["agent","tool","uses"],["tool","proto","connect through"],["tool","api","can be called through"],["rag","agent","adds knowledge to"],
+["corpus","token","is split into"],["llm","corpus","learns from"],["token","pairs","form"],["pairs","embed","are represented using"],["embed","attn","feeds into"]];
+const svg=document.getElementById("g"),info=document.getElementById("info");
+function el(t,a,p=svg,s){const e=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)e.setAttribute(k,a[k]);if(s)e.textContent=s;p.appendChild(e);return e}
+const X=c=>125+c*250,Y=r=>75+r*92;
+heads.forEach((h,i)=>el("text",{class:"head",x:X(i),y:22},svg,h));
+const lines=E.map(([a,b])=>{const A=N[a],B=N[b];
+  // same column and not neighbours: curve around the boxes in between
+  if(A[1]===B[1]&&Math.abs(A[2]-B[2])>1){const l=el("path",{d:`M${X(A[1])-85} ${Y(A[2])}Q${X(A[1])-135} ${(Y(A[2])+Y(B[2]))/2} ${X(B[1])-85} ${Y(B[2])}`,fill:"none",stroke:"var(--line)"});return l}
+  return el("line",{x1:X(A[1]),y1:Y(A[2]),x2:X(B[1]),y2:Y(B[2])})});
+const boxes={};
+for(const id in N){const [n,c,r]=N[id];
+  const g=boxes[id]=el("g",{class:"node",tabindex:0,role:"button"});
+  el("rect",{x:X(c)-85,y:Y(r)-23,width:170,height:46,rx:8,style:`fill:var(--${"abcd"[c]})`},g);
+  el("text",{x:X(c),y:Y(r)+5},g,n);
+  g.onclick=()=>select(id);
+  g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(id)}};}
+function select(id){
+  const near=new Set([id]),facts=[];
+  E.forEach(([a,b,r],i)=>{const hit=a===id||b===id;
+    lines[i].classList.toggle("hot",hit);lines[i].classList.toggle("dim",!hit);
+    if(hit){near.add(a);near.add(b);facts.push(`<li>${N[a][0]} <i>${r}</i> ${N[b][0]}</li>`)}});
+  for(const k in N){boxes[k].classList.toggle("on",k===id);boxes[k].classList.toggle("dim",!near.has(k))}
+  info.innerHTML=`<p><b>${N[id][0]}</b> (from ${N[id][3]}): ${N[id][4]}</p><ul>${facts.join("")}</ul>`;
+}
+select("agent");
+</script>
+</body>
+</html>
