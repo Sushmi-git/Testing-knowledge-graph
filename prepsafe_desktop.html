@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PrepSafe – Ask AInstein</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet"><style>:root{--g:#00452a;--l:#dcefe3;--bg:#f6f9f6;--ink:#17201b;--m:#56635b;--b:#d5ddd7}
+*{box-sizing:border-box;margin:0}body{font:14px/1.45 Outfit,system-ui,sans-serif;background:#e8efea;color:var(--ink)}
+.brand{background:var(--g);color:#fff;padding:14px;text-align:center;font-size:24px;font-weight:700}.brand em{font-style:normal;color:#8ee0b0}
+.wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;padding:20px 10px}
+section{width:360px;max-width:100%;height:760px;background:var(--bg);border:1px solid var(--b);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;scroll-margin:10px}
+.bar{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--b)}.bar small{display:block;color:var(--m)}.logo{background:var(--g);color:#fff;border-radius:8px;width:32px;height:32px;display:grid;place-items:center;font-style:normal}
+.chip{margin-left:auto;border:1px solid var(--b);border-radius:8px;padding:3px 9px;font-size:12px}
+main{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px}main>*{flex-shrink:0}
+h1{font-size:23px;line-height:1.2}h2{font-size:18px;line-height:1.3}h3{font-size:15px}a{color:var(--g);text-decoration:none;font-weight:600}
+.m{color:var(--m)}.small{font-size:12px}.center{text-align:center}
+.card{background:#fff;border:1px solid var(--b);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:9px}
+.row{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:8px}.grow{flex:1;min-width:0}.link{color:var(--ink)}
+.soft{background:#eaf0eb;border-radius:9px;padding:11px;display:flex;flex-direction:column;gap:8px}
+.prog{height:6px;background:var(--b);border-radius:9px}.prog i{display:block;width:45%;height:100%;background:var(--g);border-radius:9px}
+button,input{font:inherit;border-radius:9px;border:1px solid var(--b);background:#fff;padding:9px;color:var(--ink)}button{cursor:pointer}
+.btn{background:var(--g);color:#fff;border:0;padding:12px;text-align:center;font-weight:600;border-radius:9px}.sm{padding:9px 12px}.out{color:var(--g);font-weight:600}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sel{border:1.5px solid var(--g);background:var(--l);font-weight:600}
+.tag{padding:2px 9px;border-radius:9px;font-size:12px;white-space:nowrap}.warn{background:#fdeadd;color:#8a4300}.late{background:#fbdcdc;color:#9b1c1c;font-weight:600}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e8eee9;padding:4px;border-radius:10px}.tabs button{border-color:transparent;background:none}.tabs .sel{background:#fff;border-color:var(--b)}.t3{grid-template-columns:1.3fr 1fr 1fr;font-size:12px}
+.steps{display:flex;gap:5px}.steps i{flex:1;height:5px;background:var(--b);border-radius:9px}.steps .d{background:var(--g)}.steps .c{background:#8a5200}
+label{display:flex;justify-content:space-between;border:1px solid var(--b);border-radius:9px;padding:13px;cursor:pointer}input[type=radio]{accent-color:var(--g)}
+.back{font-size:18px;border:1px solid var(--b);border-radius:8px;padding:2px 9px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats .card{gap:0;padding:9px}.stats b{font-size:22px;color:var(--g)}.stats .a b{color:#8a5200}.stats .r b{color:#9b1c1c}
+nav{display:flex;border-top:1px solid var(--b);background:#fff;padding:6px}nav a{flex:1;text-align:center;border-radius:9px;padding:4px;color:var(--m);font-size:12px}nav span{display:block}nav .on{background:var(--l);color:var(--g)}
+:focus-visible{outline:2px solid #1f9d63}
+body{background:var(--bg);height:100vh;display:grid;grid-template-columns:230px 1fr;overflow:hidden}
+aside{background:var(--g);color:#fff;padding:18px 12px;display:flex;flex-direction:column;gap:6px}
+aside .brand{padding:0 6px 18px;text-align:left;font-size:22px}
+aside a{color:#cfe8da;padding:11px 12px;border-radius:9px}aside a.on{background:#fff;color:var(--g)}aside small{margin-top:auto;padding:6px;color:#cfe8da}
+section{width:100%;max-width:none;height:100vh;border:0;border-radius:0;display:none}section.on{display:flex}
+.bar{background:#fff;padding:12px 28px}main{padding:26px max(28px,calc((100% - 1040px)/2));gap:16px}
+.cols{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;align-items:start}.col{display:flex;flex-direction:column;gap:14px}
+.stats .card{padding:16px}.btn{align-self:stretch}[hidden]{display:none!important}
+#manager .btn{align-self:flex-start}#manager .tabs{max-width:460px}</style></head><body><aside><div class="brand">🧠 Ask <em>AI</em>nstein</div><a href="#course">🎓 Course</a><a href="#quiz">❔ Quiz</a><a href="#community">💬 Community</a><a href="#manager">📋 Manager</a><small>PrepSafe<br>Oakridge Kitchen #142</small></aside><div><section id="course"><header class="bar"><i class="logo">✓</i><div><b>PrepSafe</b><small>Oakridge Kitchen #142</small></div><span class="chip">👤 Maya R.</span></header><main><h1>Your Food Safety Course</h1><p class="m">Required once a year for all staff. New hires complete within their first week.</p>
+<div class="cols"><div class="col"><div class="card"><div class="row"><h2>Annual Food Safety</h2><span class="tag warn">11 days left</span></div><p class="m">5-min video + 8-question quiz</p>
+<div class="soft"><div class="row"><b>Progress saved</b><b>3 / 8 Quiz Qs</b></div><div class="prog"><i></i></div><div class="row small"><span>✅ 5-min video done</span><span>❔ On Question 4</span><span></span></div></div>
+<p class="m">Assigned 3 days ago (1 phone alert sent). Finish within 14 days—after that you can still complete it, but it marks as Late.</p><a class="btn" href="#quiz">▷ Continue Quiz (Q4 of 8)</a></div>
+</div><div class="col"><div class="card"><div class="row"><h3>Course Language</h3><b class="small" id="lang">English</b></div><div class="langs"><button class="sel">English</button><button>Español</button><button>Tiếng Việt</button><button>中文</button></div></div>
+<a class="card row link" href="#community"><div><h3>Stuck on a quiz question?</h3><span class="m">Ask coworkers in Community • 12 active threads</span></div><b>›</b></a>
+</div></div><p class="small m">Quiz rules: Unlimited tries • Quick briefs with hints on every question • Records kept for food safety inspections.</p></main></section><section id="quiz"><header class="bar"><a class="back" href="#course">←</a><div><b>Annual Food Safety</b><small>Progress saved • Unlimited tries</small></div><span class="chip">EN ⌄</span></header><main><div class="tabs"><button>▶ 5-Min Video</button><button class="sel">❔ 8-Q Quiz</button></div>
+<div class="cols"><div class="col" id="quizbox"><div class="row"><b>Question 4 of 8</b><span class="small">Language: English</span></div><div class="steps"><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i></div>
+<div class="card"><h2>What is the maximum safe temperature for holding cold TCS foods like cut tomatoes or dairy?</h2>
+<label><span>45°F (7°C) or colder</span><input type="radio" name="q" value="0"></label><label><span>41°F (5°C) or colder</span><input type="radio" name="q" value="1"></label><label><span>50°F (10°C) or colder</span><input type="radio" name="q" value="0"></label>
+<button class="btn" id="check">Check Answer</button><p id="res" role="status"></p></div>
+</div><div class="col"><div class="soft"><div class="row"><h3>💡 Quick Brief &amp; Hint (Q4)</h3><u class="small">View all 8 briefs</u></div><p>Bacteria multiply rapidly above 41°F (5°C). Always check prep-line wells and walk-in thermometers at the start of every shift.</p></div>
+<a class="center" href="#community">💬 Stuck? Discuss Q4 in Community</a></div></div><div class="card" id="video" hidden><h3>5-min video</h3><p>✅ Watched. The video file is not part of this prototype.</p></div></main></section><section id="manager"><header class="bar"><i class="logo">✓</i><div><b>PrepSafe</b><small>Oakridge Kitchen #142</small></div><span class="chip">🪪 Manager</span></header><main><h1>Store Compliance Report</h1><p class="m">Check anytime—no automatic manager alerts are sent. Records are ready for food safety inspectors.</p>
+<div class="stats"><div class="card"><small>Done</small><b>18</b><small>75% of 24</small></div><div class="card a"><small>In Progress</small><b>4</b><small>17% active</small></div><div class="card r"><small>Not Started</small><b>2</b><small>2 late</small></div></div>
+<button class="btn">✔ Show Inspector Proof Log</button><div class="tabs t3"><button class="sel">Yet to finish (6)</button><button>Done (18)</button><button>All (24)</button></div><div class="card row person" data-f="y"><div><h3>Carlos Mendez</h3><span class="m small">Line Cook • 0% (Not started)</span></div><span class="tag late">Late (19d)</span></div><div class="card row person" data-f="y"><div><h3>Tasha Brooks</h3><span class="m small">Server • 0% (Not started)</span></div><span class="tag late">Late (16d)</span></div><div class="card row person" data-f="y"><div><h3>Maya Patel</h3><span class="m small">Prep Cook • Video + 3/8 Quiz</span></div><span class="tag warn">11d left</span></div><div class="card row person" data-f="y"><div><h3>Devon Kim</h3><span class="m small">New Hire (Week 1) • Video done</span></div><span class="tag warn">9d left</span></div><div class="card" id="log" hidden><h3>Inspector proof log</h3><p>Oakridge Kitchen #142: 18 of 24 done, 4 in progress, 2 not started (both late).</p></div><p id="note" class="small m"></p></main></section><section id="community"><header class="bar"><i class="logo">✓</i><div><b>PrepSafe</b><small>Oakridge Kitchen #142</small></div><span class="chip">👤 Maya R.</span></header><main><h1>Team Community</h1><p class="m">Discuss quiz questions you get stuck on with staff across all stores.</p>
+<div class="card"><h3>Stuck on a question?</h3><div class="row"><input class="grow" placeholder="Ask about Q1–Q8 (e.g. cooling times)"><button class="btn sm">Ask Team</button></div></div><div class="card"><div class="row"><span class="tag warn">Q4</span><h3 class="grow">Cold holding temperature limit?</h3><span class="small">12 replies</span></div><p>I kept picking 45°F for cut tomatoes and got “Not quite. Try again.” Is it 41°F for all cold TCS foods?</p><b class="small m">Devon K. • Store #142 • 18m ago</b><div class="soft">Yes! 41°F (5°C) or colder is the rule for every cold TCS item. Check the Quick Brief under Q4—it mentions the prep-line wells.<br><b class="small">Elena R. (Shift Lead, Store #142) • 11m ago</b></div><div class="row"><input class="grow" placeholder="Write a helpful hint..."><button class="out">Reply</button></div></div><div class="card"><div class="row"><span class="tag warn">Q6</span><h3 class="grow">Two-stage cooling times</h3><span class="small">9 replies</span></div><p>Remember 2 hours to 70°F first, then 4 more hours down to 41°F—ice wands help a lot on big soup batches.</p><b class="small m">Samir P. • Store #089 • 2h ago</b></div><div class="card"><div class="row"><span class="tag warn">Q7</span><h3 class="grow">Walk-in shelf order for poultry</h3><span class="small">7 replies</span></div><p></p><b class="small m"></b></div></main></section></div><script>const all=s=>document.querySelectorAll(s);
+const pick=(b,g)=>{all(g).forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};
+all('.langs button').forEach(b=>b.onclick=()=>{pick(b,'.langs button');document.getElementById('lang').textContent=b.textContent});
+all('.t3 button').forEach((b,i)=>b.onclick=()=>{pick(b,'.t3 button');all('.person').forEach(p=>p.style.display=i==1?'none':'');document.getElementById('note').textContent=i==1?'18 staff have finished. Names not in this mockup.':''});
+document.getElementById('check').onclick=()=>{const c=document.querySelector('[name=q]:checked');document.getElementById('res').textContent=!c?'Pick an answer first.':c.value=='1'?'✅ Correct! 41°F (5°C) or colder.':'Not quite. Try again.'};
+const $=i=>document.getElementById(i);
+function show(){const id=['course','quiz','community','manager'].includes(location.hash.slice(1))?location.hash.slice(1):'course';
+all('section').forEach(s=>s.classList.toggle('on',s.id==id));all('aside a').forEach(a=>a.classList.toggle('on',a.hash=='#'+id))}
+onhashchange=show;show();
+all('#quiz .tabs button').forEach((b,i)=>b.onclick=()=>{pick(b,'#quiz .tabs button');$('video').hidden=i!=0;document.querySelector('#quiz .cols').hidden=i==0});
+document.querySelector('#manager .btn').onclick=e=>{$('log').hidden=!$('log').hidden;e.target.textContent=$('log').hidden?'✔ Show Inspector Proof Log':'✔ Hide Inspector Proof Log'};
+const check=$('check').onclick;
+$('check').onclick=()=>{check();if(document.querySelector('[name=q]:checked')?.value=='1'){
+all('.steps i')[3].className='d';document.querySelector('.prog i').style.width='50%';document.querySelector('#course .soft b:last-child').textContent='4 / 8 Quiz Qs';
+document.querySelector('#course .soft .small span:nth-child(2)').textContent='❔ On Question 5';document.querySelector('#course .btn').textContent='▷ Continue Quiz (Q5 of 8)';
+$('res').textContent+=' Progress saved.'}};
+function line(t){const d=document.createElement('div');d.className='soft';d.textContent=t+' — Maya R. • just now';return d}
+const ask=document.querySelector('#community .btn');
+ask.onclick=()=>{const i=ask.previousElementSibling,v=i.value.trim();if(!v)return i.focus();ask.closest('.card').after(line(v));i.value=''};
+all('.out').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling,v=i.value.trim();if(!v)return i.focus();b.parentElement.before(line(v));i.value=''});
+all('input.grow').forEach(i=>i.onkeydown=e=>{if(e.key=='Enter')i.nextElementSibling.click()});</script></body></html>
